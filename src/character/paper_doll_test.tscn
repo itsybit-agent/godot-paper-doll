@@ -1,0 +1,90 @@
+[gd_scene load_steps=3 format=3 uid="uid://e58xo1sk6mcp"]
+
+[ext_resource type="PackedScene" uid="uid://clsxr4fxu4boq" path="res://src/character/character_display.tscn" id="1_char"]
+
+[sub_resource type="GDScript" id="GDScript_test"]
+script/source = "extends Node2D
+## Test scene for paper doll - press keys to test animations
+
+@onready var character: CharacterDisplay = $CharacterDisplay
+@onready var label: Label = $UI/Label
+
+func _ready() -> void:
+	label.text = 'Paper Doll Test\\n\\n'
+	label.text += 'A - Swing (melee)\\n'
+	label.text += 'S - Stab (thrust)\\n'
+	label.text += 'B - Block\\n'
+	label.text += 'H - Hit\\n'
+	label.text += 'D - Death\\n'
+	label.text += 'R - Reset\\n'
+	label.text += '1/2 - Width -/+\\n'
+	label.text += '3/4 - Height -/+\\n'
+
+
+func _input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed:
+		match event.keycode:
+			KEY_A:
+				character.play_swing()
+			KEY_S:
+				character.play_stab()
+			KEY_B:
+				character.play_block()
+			KEY_H:
+				character.play_hit()
+			KEY_D:
+				character.play_death()
+			KEY_R:
+				character.reset_character()
+			KEY_1:
+				character.width_scale = clampf(character.width_scale - 0.05, 0.85, 1.15)
+				character.root.scale.x = character.width_scale
+			KEY_2:
+				character.width_scale = clampf(character.width_scale + 0.05, 0.85, 1.15)
+				character.root.scale.x = character.width_scale
+			KEY_3:
+				character.height_scale = clampf(character.height_scale - 0.05, 0.85, 1.15)
+				character.root.scale.y = character.height_scale
+			KEY_4:
+				character.height_scale = clampf(character.height_scale + 0.05, 0.85, 1.15)
+				character.root.scale.y = character.height_scale
+"
+
+[node name="PaperDollTest" type="Node2D"]
+script = SubResource("GDScript_test")
+
+[node name="Background" type="ColorRect" parent="."]
+offset_left = -640.0
+offset_top = -360.0
+offset_right = 640.0
+offset_bottom = 360.0
+color = Color(0.15, 0.15, 0.18, 1)
+
+[node name="CharacterDisplay" parent="." instance=ExtResource("1_char")]
+position = Vector2(640, 646)
+scale = Vector2(2, 2)
+
+[node name="UI" type="CanvasLayer" parent="."]
+
+[node name="Label" type="Label" parent="UI"]
+offset_left = 20.0
+offset_top = 20.0
+offset_right = 250.0
+offset_bottom = 200.0
+
+[node name="DimensionsLabel" type="Label" parent="UI"]
+offset_left = 21.0
+offset_top = 407.0
+offset_right = 601.0
+offset_bottom = 690.0
+text = "COLOR KEY:
+■ YELLOW = Head (56x64)
+■ PURPLE = Helm (60x48)
+■ TAN = Body (80x160)
+■ ORANGE = Arms (24x90)
+■ BLUE = Chest Armor (76x70)
+■ GREEN = Leg Armor (70x80)
+■ BROWN = Belt (84x20)
+■ CYAN = Shoulders (32x28)
+■ WHITE = Weapon (16x100)
+■ RED = Cape (70x140) [hidden]"
